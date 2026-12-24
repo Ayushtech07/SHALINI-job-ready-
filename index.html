@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHALINI — Job Ready Courses</title>
+  <style>
+    /* =====================================================================
+       THEME VARIABLES: dark (Neon), pink-pista, light
+       ===================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      --bg-base: #050507;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #091311 0%, #050507 65%);
+      --surface: rgba(13, 14, 20, 0.78);
+      --surface-strong: rgba(13, 14, 20, 0.96);
+      --card-bg: linear-gradient(160deg, rgba(20, 22, 30, 0.9) 0%, rgba(10, 11, 16, 0.95) 100%);
+      --subtle: rgba(255, 255, 255, 0.05);
+      --subtle-hover: rgba(255, 255, 255, 0.1);
+      --input-bg: rgba(0, 0, 0, 0.45);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(16, 185, 129, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-1: #10b981;
+      --accent-2: #06b6d4;
+      --accent-3: #8b5cf6;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-glow: rgba(16, 185, 129, 0.32);
+      --btn-text: #04120e;
+      --btn-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      --orb-1: #10b981;
+      --orb-2: #06b6d4;
+      --orb-3: #8b5cf6;
+      --orb-opacity: 0.28;
+      --grid-line: rgba(16, 185, 129, 0.07);
+      --glare: rgba(16, 185, 129, 0.15);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(16, 185, 129, 0.18);
+      --modal-bg: rgba(0, 0, 0, 0.72);
+    }
+
+    html[data-theme="pink-pista"] {
+      --bg-base: #fce7f3;
+      --bg-gradient: linear-gradient(135deg, #fce7f3 0%, #f9d8e6 42%, #d9f2e1 100%);
+      --surface: rgba(255, 255, 255, 0.8);
+      --surface-strong: rgba(255, 255, 255, 0.96);
+      --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 231, 243, 0.88) 55%, rgba(217, 242, 225, 0.88) 100%);
+      --subtle: rgba(236, 72, 153, 0.08);
+      --subtle-hover: rgba(236, 72, 153, 0.16);
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --border: rgba(236, 72, 153, 0.22);
+      --border-strong: rgba(34, 197, 94, 0.35);
+      --text-primary: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent-1: #10b981;
+      --accent-2: #ec4899;
+      --accent-3: #22c55e;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-glow: rgba(236, 72, 153, 0.28);
+      --btn-text: #ffffff;
+      --btn-gradient: linear-gradient(135deg, #ec4899 0%, #10b981 100%);
+      --orb-1: #f9a8d4;
+      --orb-2: #86efac;
+      --orb-3: #fbcfe8;
+      --orb-opacity: 0.45;
+      --grid-line: rgba(236, 72, 153, 0.08);
+      --glare: rgba(236, 72, 153, 0.16);
+      --shadow: 0 16px 40px rgba(236, 72, 153, 0.12), 0 4px 12px rgba(16, 185, 129, 0.08);
+      --shadow-hover: 0 22px 50px rgba(236, 72, 153, 0.2), 0 0 24px rgba(34, 197, 94, 0.22);
+      --modal-bg: rgba(31, 41, 55, 0.42);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-gradient: linear-gradient(160deg, #f8fafc 0%, #eef2ff 52%, #f1f5f9 100%);
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-strong: rgba(255, 255, 255, 0.98);
+      --card-bg: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+      --subtle: rgba(15, 23, 42, 0.05);
+      --subtle-hover: rgba(15, 23, 42, 0.1);
+      --input-bg: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(79, 70, 229, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-1: #10b981;
+      --accent-2: #4f46e5;
+      --accent-3: #0ea5e9;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-glow: rgba(79, 70, 229, 0.24);
+      --btn-text: #ffffff;
+      --btn-gradient: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+      --orb-1: #a5b4fc;
+      --orb-2: #6ee7b7;
+      --orb-3: #bae6fd;
+      --orb-opacity: 0.32;
+      --grid-line: rgba(79, 70, 229, 0.06);
+      --glare: rgba(79, 70, 229, 0.1);
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 22px 48px rgba(79, 70, 229, 0.14), 0 6px 18px rgba(15, 23, 42, 0.06);
+      --modal-bg: rgba(15, 23, 42, 0.45);
+    }
+
+    /* =====================================================================
+       RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    a {
+      color: var(--accent-1);
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       ANIMATED 3D PERSPECTIVE GRID & AMBIENT GLOW ORBS
+       ===================================================================== */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .perspective-grid {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -40%;
+      left: -50%;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(700px) rotateX(60deg);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, transparent 72%);
+      animation: gridDrift 28s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { transform: perspective(700px) rotateX(60deg) translateY(0); }
+      to   { transform: perspective(700px) rotateX(60deg) translateY(64px); }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: var(--orb-opacity);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { width: 420px; height: 420px; background: var(--orb-1); top: -120px; left: -100px; }
+    .orb-2 { width: 380px; height: 380px; background: var(--orb-2); bottom: -100px; right: -100px; animation-delay: -5s; }
+    .orb-3 { width: 300px; height: 300px; background: var(--orb-3); top: 45%; left: 52%; animation-delay: -9s; }
+
+    @keyframes orbFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(32px, -24px) scale(1.08); }
+    }
+
+    /* =====================================================================
+       LAYOUT SHELL & GLASS PANELS
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* =====================================================================
+       NAVBAR / HEADER
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      padding: 10px 18px;
+      border-radius: 18px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--btn-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-1);
+      margin-top: 2px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-btn.active {
+      background: var(--btn-gradient);
+      color: var(--btn-text);
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.2s ease;
+    }
+
+    .role-pill:hover {
+      border-color: var(--border-strong);
+    }
+
+    .role-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-1);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--subtle-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* =====================================================================
+       BUTTONS
+       ===================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--btn-gradient);
+      color: var(--btn-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 18px var(--accent-glow);
+      transition: transform 0.15s ease, filter 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: var(--subtle-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-danger-ghost {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .btn-danger-ghost:hover {
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    /* =====================================================================
+       HERO / OVERVIEW SECTION
+       ===================================================================== */
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-left {
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-1);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-1);
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      min-width: 280px;
+    }
+
+    .stats-card {
+      padding: 16px 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .stat-accent {
+      color: var(--accent-1);
+    }
+
+    /* =====================================================================
+       PROGRESS BAR
+       ===================================================================== */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--btn-gradient);
+      transition: width 0.4s ease;
+    }
+
+    /* =====================================================================
+       COURSE GRID & 3D TILT CARDS
+       ===================================================================== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .course-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--glare), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .course-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .course-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .access-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-1);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-top: 12px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .card-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* =====================================================================
+       PLAYER VIEW (2-COLUMN: ~70% MAIN / 360PX SIDEBAR)
+       ===================================================================== */
+    .player-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .player-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .player-course-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .player-course-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .player-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .player-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .player-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .video-card {
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+    }
+
+    .video-frame iframe,
+    .video-frame video,
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #a1a1aa;
+      background: radial-gradient(circle at center, #12151f 0%, #050507 100%);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .source-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-1);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .lecture-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .lecture-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 6px;
+    }
+
+    .module-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-1);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* YouTube-Style Description Box */
+    .desc-card {
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .desc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .desc-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .desc-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .desc-body.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .desc-link {
+      color: var(--accent-1);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-word;
+    }
+
+    .desc-toggle {
+      width: fit-content;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-1);
+    }
+
+    .resources-wrap {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resources-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .resource-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .resource-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--subtle-hover);
+    }
+
+    /* Sidebar Curriculum */
+    .sidebar {
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 110px);
+      position: sticky;
+      top: 96px;
+    }
+
+    .sidebar-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modules-list {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--subtle);
+    }
+
+    .module-head {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .module-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .module-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .lecture-row {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.15s ease;
+    }
+
+    .lecture-row:hover {
+      background: var(--subtle-hover);
+    }
+
+    .lecture-row.active {
+      background: var(--accent-soft);
+      border-left-color: var(--accent-1);
+    }
+
+    .lec-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .lec-check.done {
+      background: var(--accent-1);
+      border-color: var(--accent-1);
+      color: #ffffff;
+    }
+
+    .lec-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .lec-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       MODALS & FORMS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--modal-bg);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-panel.wide {
+      max-width: 640px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-input,
+    .field-textarea,
+    .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus,
+    .field-select:focus {
+      border-color: var(--accent-1);
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .res-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .owner-only {
+      display: inline-flex;
+    }
+
+    body.learner-mode .owner-only {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 12px 12px 48px; }
+      .navbar { padding: 10px 12px; }
+      .nav-controls { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated 3D Background -->
+  <div class="bg-scene">
+    <div class="perspective-grid"></div>
+  </div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="app-shell">
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="navbar glass">
+      <button id="brandHomeBtn" class="brand-btn" type="button">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path d="M12 14l6.16-3.42A12.08 12.08 0 0112 20.05a12.08 12.08 0 01-6.16-9.47L12 14z"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title" style="display:block;">SHALINI</span>
+          <span class="brand-subtitle" style="display:block;">job ready courses</span>
+        </span>
+      </button>
+
+      <div class="nav-controls">
+        <div class="theme-pill" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-set-theme="dark">Neon</button>
+          <button type="button" class="theme-btn" data-set-theme="pink-pista">Pink &amp; Pista</button>
+          <button type="button" class="theme-btn" data-set-theme="light">Light</button>
+        </div>
+
+        <button id="roleToggleBtn" type="button" class="role-pill" title="Toggle Owner / Learner Mode">
+          <span class="role-tag">SHALINI</span>
+          <span id="roleLabel">Owner</span>
+        </button>
+
+        <button id="exportBtn" type="button" class="icon-btn" title="Export JSON Backup" aria-label="Export JSON">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+
+        <button id="importBtn" type="button" class="icon-btn" title="Import JSON Backup" aria-label="Import JSON">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </button>
+        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </header>
+
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <main id="dashboardView">
+      <section class="hero">
+        <div class="hero-left">
+          <span class="portal-badge">
+            <span class="pulse-dot"></span>
+            Personal Learning Portal &bull; Embedded HD Player
+          </span>
+          <h1 class="hero-title">
+            Your <span class="gradient-text">Courses</span>
+          </h1>
+          <p class="hero-desc">
+            Launch any job-ready batch in a distraction-free player. Stream YouTube &amp; Google Drive lectures right inside this website with rich descriptions &amp; clickable resources.
+          </p>
+        </div>
+
+        <div class="hero-right">
+          <div class="stats-card glass">
+            <div class="stats-row">
+              <div>
+                <div class="stat-label">Active Profile</div>
+                <div class="stat-value">SHALINI</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="stat-label">Overall Progress</div>
+                <div id="overallProgressText" class="stat-value stat-accent">0% (0/0)</div>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div id="overallProgressBar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <button id="addCourseBtn" type="button" class="btn-primary owner-only">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add New Course
+          </button>
+        </div>
+      </section>
+
+      <section id="coursesGrid" class="courses-grid"></section>
+
+      <div id="emptyCoursesState" class="empty-state glass hidden">
+        <h3 class="card-title">No courses yet</h3>
+        <p class="card-subtitle">Create your first job-ready course to start streaming YouTube &amp; Google Drive lectures.</p>
+        <button id="emptyAddCourseBtn" type="button" class="btn-primary">+ Add New Course</button>
+      </div>
+    </main>
+
+    <!-- ==================== IN-SITE PLAYER VIEW ==================== -->
+    <section id="playerView" class="hidden">
+      <div class="player-topbar glass">
+        <div class="player-topbar-left">
+          <button id="backToCoursesBtn" type="button" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back to Courses
+          </button>
+          <div>
+            <div id="playerCourseTitle" class="player-course-title">Course</div>
+            <div id="playerCourseSub" class="player-course-sub">Subtitle</div>
+          </div>
+        </div>
+        <div class="player-progress-wrap">
+          <div style="flex:1;">
+            <div class="card-meta" style="margin-bottom:4px;">
+              <span>Progress</span>
+              <span id="playerProgressPct" class="stat-accent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="playerProgressBar" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <span id="playerProgressCount" class="source-chip">0/0</span>
+        </div>
+      </div>
+
+      <div class="player-grid">
+        <!-- Main Video + Description -->
+        <div class="player-main">
+          <div class="video-card glass">
+            <div id="videoContainer" class="video-frame"></div>
+            <div class="video-bar">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="letter-spacing:0.06em;color:var(--accent-1);">SHALINI</strong>
+                <span style="color:var(--text-muted);">&bull;</span>
+                <span id="videoSourceBadge" class="source-chip">Ready</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button id="prevLectureBtn" type="button" class="btn-secondary">&larr; Prev</button>
+                <button id="nextLectureBtn" type="button" class="btn-secondary">Next &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lecture-header">
+            <div>
+              <span id="activeModuleBadge" class="module-chip">Module</span>
+              <h2 id="activeLectureTitle" class="lecture-title">Select a lecture</h2>
+            </div>
+            <button id="markCompleteBtn" type="button" class="btn-secondary">
+              Mark as Complete
+            </button>
+          </div>
+
+          <!-- YouTube-Style Expandable Description & Links -->
+          <div class="desc-card glass">
+            <div class="desc-header">
+              <div class="desc-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-1);">
+                  <line x1="4" y1="6" x2="20" y2="6"/>
+                  <line x1="4" y1="12" x2="20" y2="12"/>
+                  <line x1="4" y1="18" x2="14" y2="18"/>
+                </svg>
+                Lecture Description &amp; Resources
+              </div>
+              <button id="editDescBtn" type="button" class="btn-secondary owner-only">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+                Edit Description &amp; Links
+              </button>
+            </div>
+            <div id="descText" class="desc-body clamped"></div>
+            <button id="toggleDescBtn" type="button" class="desc-toggle hidden">...more</button>
+
+            <div id="resourcesSection" class="resources-wrap hidden">
+              <span class="stat-label">Resource Links</span>
+              <div id="resourcesList" class="resources-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Modules & Lectures -->
+        <aside class="sidebar glass">
+          <div class="sidebar-head">
+            <div style="font-size:16px;font-weight:800;">Course Content</div>
+            <div id="curriculumSummary" class="module-meta">0 modules &bull; 0 lectures</div>
+          </div>
+          <div class="sidebar-actions owner-only">
+            <button id="addModuleBtn" type="button" class="btn-secondary">+ Add Module</button>
+            <button id="addLectureBtn" type="button" class="btn-primary">+ Add Lecture</button>
+          </div>
+          <div id="modulesList" class="modules-list"></div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Course Modal -->
+  <div id="courseModal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 class="modal-title">Add New Course</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('courseModal')" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="courseForm" class="form-grid">
+        <div>
+          <label class="field-label">Course Title *</label>
+          <input id="courseTitleInput" class="field-input" required placeholder="e.g., Full Stack MERN Cohort" />
+        </div>
+        <div>
+          <label class="field-label">Subtitle</label>
+          <input id="courseSubtitleInput" class="field-input" placeholder="e.g., Foundation to Pro • Part 1" />
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-label">Category Tag</label>
+            <input id="courseCategoryInput" class="field-input" placeholder="e.g., PYTHON" />
+          </div>
+          <div>
+            <label class="field-label">Badge</label>
+            <input id="courseBadgeInput" class="field-input" value="LIFETIME ACCESS" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Short Description</label>
+          <textarea id="courseDescInput" class="field-textarea" rows="2" placeholder="What will you learn in this course?"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" onclick="closeModal('courseModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Create Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Module Modal -->
+  <div id="moduleModal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 class="modal-title">Add New Module</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('moduleModal')" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="moduleForm" class="form-grid">
+        <div>
+          <label class="field-label">Module Title *</label>
+          <input id="moduleTitleInput" class="field-input" required placeholder="e.g., Module 2: Functions & OOP" />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" onclick="closeModal('moduleModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Add Module</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lecture Modal -->
+  <div id="lectureModal" class="modal-backdrop hidden">
+    <div class="modal-panel wide">
+      <div class="modal-head">
+        <h3 id="lectureModalTitle" class="modal-title">Add Lecture</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('lectureModal')" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="lectureForm" class="form-grid">
+        <input type="hidden" id="editLectureId" />
+        <input type="hidden" id="editOrigModuleId" />
+        <div class="form-row-2">
+          <div>
+            <label class="field-label">Module *</label>
+            <select id="lectureModuleSelect" class="field-select" required></select>
+          </div>
+          <div>
+            <label class="field-label">Duration (Optional)</label>
+            <input id="lectureDurationInput" class="field-input" placeholder="e.g., 42:15" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Lecture Title *</label>
+          <input id="lectureTitleInput" class="field-input" required placeholder="e.g., Lecture 1: Getting Started" />
+        </div>
+        <div>
+          <label class="field-label">Video URL (YouTube, Google Drive, or direct MP4) *</label>
+          <input id="lectureUrlInput" class="field-input" type="url" required placeholder="https://www.youtube.com/watch?v=... or https://drive.google.com/file/d/.../view" />
+        </div>
+        <div>
+          <label class="field-label">Description (URLs auto-link below the video)</label>
+          <textarea id="lectureDescInput" class="field-textarea" rows="4" placeholder="Paste class notes, timestamps, homework, and helpful links..."></textarea>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <label class="field-label" style="margin:0;">Resource Links</label>
+            <button type="button" id="addResRowBtn" class="desc-toggle">+ Add Link</button>
+          </div>
+          <div id="resRowsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-secondary" onclick="closeModal('lectureModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Save Lecture</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'shalini_courses_data_v2';
+      const THEME_KEY = 'shalini_theme_v2';
+
+      const DEFAULT_DATA = {
+        ownerMode: true,
+        courses: [
+          {
+            id: 'course-python-1',
+            title: 'Python Basics',
+            subtitle: 'Foundation to Pro • Part 1',
+            category: 'PYTHON',
+            badge: 'LIFETIME ACCESS',
+            description: 'Complete Python for AI & ML (Beginner to Pro) with embedded HD lectures, notes, and practice links.',
+            modules: [
+              {
+                id: 'mod-py-1',
+                title: 'Module 1: Getting Started',
+                collapsed: false,
+                lectures: [
+                  {
+                    id: 'lec-py-1',
+                    title: 'Python Full Course Introduction & Setup',
+                    videoUrl: 'https://www.youtube.com/watch?v=_uQrJ0TkZlc',
+                    duration: '12:30',
+                    completed: false,
+                    description:
+                      'Welcome to SHALINI Job Ready Courses! In this lecture we set up Python and VS Code and write our very first program.\n\nTopics Covered:\n00:00 Course Roadmap\n03:15 Installing Python & VS Code\n08:40 First Hello World Script\n\nOfficial Python Docs: https://docs.python.org/3/\nPractice on Programiz: https://www.programiz.com/python-programming',
+                    resources: [
+                      { label: 'Python Official Docs', url: 'https://docs.python.org/3/' },
+                      { label: 'VS Code Download', url: 'https://code.visualstudio.com/' },
+                      { label: 'Sample Notes (GitHub)', url: 'https://github.com/' }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      };
+
+      let state = loadState();
+      let activeCourseId = null;
+      let activeLectureId = null;
+      let descExpanded = false;
+
+      // ---------- Helpers ----------
+      function uid(prefix) {
+        return prefix + '-' + Math.random().toString(36).slice(2, 9);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function linkify(text) {
+        const escaped = escapeHtml(text);
+        return escaped.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+          return `<a class="desc-link" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+        });
+      }
+
+      function showToast(msg) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.courses)) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function parseVideoSource(url) {
+        const raw = (url || '').trim();
+        if (!raw) return { type: 'none', label: 'No Video', embedUrl: '' };
+
+        // YouTube
+        const ytMatch = raw.match(
+          /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+        );
+        if (ytMatch) {
+          return {
+            type: 'youtube',
+            label: 'YouTube HD',
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&modestbranding=1`
+          };
+        }
+
+        // Google Drive
+        const gdMatch = raw.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/) ||
+                        raw.match(/drive\.google\.com\/.*[?&]id=([A-Za-z0-9_-]+)/);
+        if (gdMatch) {
+          return {
+            type: 'drive',
+            label: 'Google Drive',
+            embedUrl: `https://drive.google.com/file/d/${gdMatch[1]}/preview`
+          };
+        }
+
+        // Direct Video
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(raw)) {
+          return { type: 'mp4', label: 'MP4 Video', embedUrl: raw };
+        }
+
+        return { type: 'iframe', label: 'Embed', embedUrl: raw };
+      }
+
+      function getCourseStats(course) {
+        let total = 0;
+        let done = 0;
+        (course.modules || []).forEach((m) => {
+          (m.lectures || []).forEach((l) => {
+            total++;
+            if (l.completed) done++;
+          });
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        return { modulesCount: (course.modules || []).length, total, done, pct };
+      }
+
+      function getActiveCourse() {
+        return state.courses.find((c) => c.id === activeCourseId) || null;
+      }
+
+      function findLecture(course, lecId) {
+        for (const mod of course.modules || []) {
+          const lec = (mod.lectures || []).find((l) => l.id === lecId);
+          if (lec) return { mod, lec };
+        }
+        return null;
+      }
+
+      function getFlatLectures(course) {
+        const list = [];
+        (course.modules || []).forEach((m) => {
+          (m.lectures || []).forEach((l) => list.push({ mod: m, lec: l }));
+        });
+        return list;
+      }
+
+      // ---------- Theme ----------
+      function applyTheme(theme) {
+        const chosen = ['dark', 'pink-pista', 'light'].includes(theme) ? theme : 'dark';
+        document.documentElement.setAttribute('data-theme', chosen);
+        try { localStorage.setItem(THEME_KEY, chosen); } catch (e) {}
+        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-set-theme') === chosen);
+        });
+      }
+
+      function initTheme() {
+        let saved = 'dark';
+        try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+        applyTheme(saved);
+        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const next = btn.getAttribute('data-set-theme');
+            applyTheme(next);
+            const names = { dark: 'Neon Dark', 'pink-pista': 'Pink & Pista', light: 'Light' };
+            showToast(`Theme: ${names[next]}`);
+          });
+        });
+      }
+
+      // ---------- Role Toggle ----------
+      function syncRoleUI() {
+        document.body.classList.toggle('learner-mode', !state.ownerMode);
+        document.getElementById('roleLabel').textContent = state.ownerMode ? 'Owner' : 'Learner';
+      }
+
+      // ---------- Modals ----------
+      window.closeModal = function (id) {
+        document.getElementById(id).classList.add('hidden');
+      };
+
+      function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      function addResourceRow(label = '', url = '') {
+        const container = document.getElementById('resRowsContainer');
+        const row = document.createElement('div');
+        row.className = 'res-row';
+        row.innerHTML = `
+          <input class="field-input res-label" placeholder="Label (e.g., Notes PDF)" value="${escapeHtml(label)}" />
+          <input class="field-input res-url" placeholder="https://..." value="${escapeHtml(url)}" />
+          <button type="button" class="btn-danger-ghost" title="Remove">&times;</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => row.remove());
+        container.appendChild(row);
+      }
+
+      // ---------- Render Dashboard ----------
+      function renderDashboard() {
+        document.getElementById('dashboardView').classList.remove('hidden');
+        document.getElementById('playerView').classList.add('hidden');
+        syncRoleUI();
+
+        let totalAll = 0;
+        let doneAll = 0;
+        state.courses.forEach((c) => {
+          const s = getCourseStats(c);
+          totalAll += s.total;
+          doneAll += s.done;
+        });
+        const pctAll = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+        document.getElementById('overallProgressText').textContent = `${pctAll}% (${doneAll}/${totalAll})`;
+        document.getElementById('overallProgressBar').style.width = `${pctAll}%`;
+
+        const grid = document.getElementById('coursesGrid');
+        const empty = document.getElementById('emptyCoursesState');
+        grid.innerHTML = '';
+
+        if (state.courses.length === 0) {
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        state.courses.forEach((course) => {
+          const stats = getCourseStats(course);
+          const card = document.createElement('article');
+          card.className = 'course-card';
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="access-badge">${escapeHtml(course.badge || 'LIFETIME ACCESS')}</span>
+                <button type="button" class="btn-danger-ghost owner-only" data-delete-course="${course.id}" title="Delete Course">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6"/><path d="M14 11v6"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="card-cat">${escapeHtml(course.category || 'COURSE')}</div>
+              <h3 class="card-title">${escapeHtml(course.title)}</h3>
+              <p class="card-subtitle">${escapeHtml(course.subtitle || 'Job Ready Batch')}</p>
+              <p class="card-desc">${escapeHtml(course.description || `${stats.modulesCount} modules • ${stats.total} lectures`)}</p>
+            </div>
+
+            <div class="card-footer">
+              <div class="card-meta">
+                <span>${stats.modulesCount} ${stats.modulesCount === 1 ? 'module' : 'modules'} &bull; ${stats.total} ${stats.total === 1 ? 'lecture' : 'lectures'}</span>
+                <span class="stat-accent">${stats.done}/${stats.total} Done (${stats.pct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${stats.pct}%"></div>
+              </div>
+              <button type="button" class="btn-primary" data-open-course="${course.id}" style="width:100%;">
+                Open Course &rarr;
+              </button>
+            </div>
+          `;
+
+          // 3D Tilt hover
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            const rx = ((y - rect.height / 2) / rect.height) * -8;
+            const ry = ((x - rect.width / 2) / rect.width) * 8;
+            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+          });
+
+          card.querySelector('[data-open-course]').addEventListener('click', () => openCourse(course.id));
+          const delBtn = card.querySelector('[data-delete-course]');
+          if (delBtn) {
+            delBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              state.courses = state.courses.filter((c) => c.id !== course.id);
+              saveState();
+              renderDashboard();
+              showToast('Course deleted');
+            });
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      // ---------- Open & Render Player ----------
+      function openCourse(courseId) {
+        activeCourseId = courseId;
+        const course = getActiveCourse();
+        if (!course) return;
+        const flat = getFlatLectures(course);
+        activeLectureId = flat.length ? flat[0].lec.id : null;
+        descExpanded = false;
+        renderPlayer();
+      }
+
+      function renderPlayer() {
+        const course = getActiveCourse();
+        if (!course) return renderDashboard();
+
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('playerView').classList.remove('hidden');
+        syncRoleUI();
+
+        const stats = getCourseStats(course);
+        document.getElementById('playerCourseTitle').textContent = course.title;
+        document.getElementById('playerCourseSub').textContent = course.subtitle || '';
+        document.getElementById('playerProgressPct').textContent = `${stats.pct}%`;
+        document.getElementById('playerProgressBar').style.width = `${stats.pct}%`;
+        document.getElementById('playerProgressCount').textContent = `${stats.done}/${stats.total}`;
+        document.getElementById('curriculumSummary').textContent = `${stats.modulesCount} modules • ${stats.total} lectures`;
+
+        const found = activeLectureId ? findLecture(course, activeLectureId) : null;
+        const videoContainer = document.getElementById('videoContainer');
+        const sourceBadge = document.getElementById('videoSourceBadge');
+        const markBtn = document.getElementById('markCompleteBtn');
+        const descText = document.getElementById('descText');
+        const toggleDescBtn = document.getElementById('toggleDescBtn');
+        const resSection = document.getElementById('resourcesSection');
+        const resList = document.getElementById('resourcesList');
+
+        const flat = getFlatLectures(course);
+        const curIdx = flat.findIndex((item) => item.lec.id === activeLectureId);
+        document.getElementById('prevLectureBtn').disabled = curIdx <= 0;
+        document.getElementById('nextLectureBtn').disabled = curIdx < 0 || curIdx >= flat.length - 1;
+
+        if (!found) {
+          videoContainer.innerHTML = `<div class="video-placeholder"><strong>No lecture selected</strong><span>Add a module and lecture in the sidebar to start streaming.</span></div>`;
+          sourceBadge.textContent = 'Empty';
+          document.getElementById('activeModuleBadge').textContent = 'Course';
+          document.getElementById('activeLectureTitle').textContent = 'No lectures yet';
+          markBtn.classList.add('hidden');
+          descText.textContent = 'Add a lecture to see its description and resource links here.';
+          toggleDescBtn.classList.add('hidden');
+          resSection.classList.add('hidden');
+        } else {
+          const { mod, lec } = found;
+          const src = parseVideoSource(lec.videoUrl);
+          sourceBadge.textContent = src.label;
+          if (src.type === 'mp4') {
+            videoContainer.innerHTML = `<video controls playsinline src="${escapeHtml(src.embedUrl)}"></video>`;
+          } else if (src.embedUrl) {
+            videoContainer.innerHTML = `<iframe src="${escapeHtml(src.embedUrl)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+          } else {
+            videoContainer.innerHTML = `<div class="video-placeholder"><span>Invalid or missing video URL</span></div>`;
+          }
+
+          document.getElementById('activeModuleBadge').textContent = mod.title;
+          document.getElementById('activeLectureTitle').textContent = lec.title;
+
+          markBtn.classList.remove('hidden');
+          markBtn.textContent = lec.completed ? '✓ Completed' : 'Mark as Complete';
+          markBtn.className = lec.completed ? 'btn-primary' : 'btn-secondary';
+
+          const rawDesc = lec.description || 'No description added yet.';
+          descText.innerHTML = linkify(rawDesc);
+          descText.classList.toggle('clamped', !descExpanded);
+          const isLong = rawDesc.length > 180 || rawDesc.split('\n').length > 3;
+          toggleDescBtn.classList.toggle('hidden', !isLong);
+          toggleDescBtn.textContent = descExpanded ? 'Show less' : '...more';
+
+          const resources = (lec.resources || []).filter((r) => r && r.url);
+          if (resources.length) {
+            resSection.classList.remove('hidden');
+            resList.innerHTML = resources
+              .map(
+                (r) => `<a class="resource-pill" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  ${escapeHtml(r.label || 'Resource')}
+                </a>`
+              )
+              .join('');
+          } else {
+            resSection.classList.add('hidden');
+            resList.innerHTML = '';
+          }
+        }
+
+        // Render Sidebar Modules
+        const modulesList = document.getElementById('modulesList');
+        modulesList.innerHTML = '';
+        (course.modules || []).forEach((mod) => {
+          const doneCount = (mod.lectures || []).filter((l) => l.completed).length;
+          const totalCount = (mod.lectures || []).length;
+          const box = document.createElement('div');
+          box.className = 'module-box';
+
+          const head = document.createElement('div');
+          head.className = 'module-head';
+          head.innerHTML = `
+            <div>
+              <div class="module-title">${escapeHtml(mod.title)}</div>
+              <div class="module-meta">${doneCount}/${totalCount} completed</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="btn-danger-ghost owner-only" data-del-mod="${mod.id}" title="Delete Module">&times;</button>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(${mod.collapsed ? '-90deg' : '0deg'});transition:transform 0.2s;">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          `;
+          head.addEventListener('click', (e) => {
+            if (e.target.closest('[data-del-mod]')) {
+              course.modules = course.modules.filter((m) => m.id !== mod.id);
+              saveState();
+              openCourse(course.id);
+              showToast('Module deleted');
+              return;
+            }
+            mod.collapsed = !mod.collapsed;
+            saveState();
+            renderPlayer();
+          });
+          box.appendChild(head);
+
+          if (!mod.collapsed) {
+            (mod.lectures || []).forEach((lec) => {
+              const row = document.createElement('div');
+              row.className = 'lecture-row' + (lec.id === activeLectureId ? ' active' : '');
+              const src = parseVideoSource(lec.videoUrl);
+              row.innerHTML = `
+                <div style="display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1;">
+                  <button type="button" class="lec-check ${lec.completed ? 'done' : ''}" data-toggle-lec="${lec.id}" title="Toggle complete">
+                    ${lec.completed ? '&#10003;' : ''}
+                  </button>
+                  <div style="min-width:0;">
+                    <div class="lec-name">${escapeHtml(lec.title)}</div>
+                    <div class="lec-sub">${escapeHtml(src.label)}${lec.duration ? ' &bull; ' + escapeHtml(lec.duration) : ''}</div>
+                  </div>
+                </div>
+                <div class="owner-only" style="display:flex;gap:4px;">
+                  <button type="button" class="btn-danger-ghost" data-edit-lec="${lec.id}" title="Edit">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </button>
+                  <button type="button" class="btn-danger-ghost" data-del-lec="${lec.id}" title="Delete">&times;</button>
+                </div>
+              `;
+              row.addEventListener('click', (e) => {
+                if (e.target.closest('[data-toggle-lec]')) {
+                  lec.completed = !lec.completed;
+                  saveState();
+                  renderPlayer();
+                  return;
+                }
+                if (e.target.closest('[data-edit-lec]')) {
+                  openLectureModal(mod.id, lec);
+                  return;
+                }
+                if (e.target.closest('[data-del-lec]')) {
+                  mod.lectures = mod.lectures.filter((l) => l.id !== lec.id);
+                  if (activeLectureId === lec.id) {
+                    const nextFlat = getFlatLectures(course);
+                    activeLectureId = nextFlat.length ? nextFlat[0].lec.id : null;
+                  }
+                  saveState();
+                  renderPlayer();
+                  showToast('Lecture deleted');
+                  return;
+                }
+                activeLectureId = lec.id;
+                descExpanded = false;
+                renderPlayer();
+              });
+              box.appendChild(row);
+            });
+          }
+
+          modulesList.appendChild(box);
+        });
+      }
+
+      // ---------- Lecture Modal ----------
+      function openLectureModal(moduleId = null, lec = null) {
+        const course = getActiveCourse();
+        if (!course) return;
+        if (!course.modules.length) {
+          course.modules.push({ id: uid('mod'), title: 'Module 1: Core Lectures', collapsed: false, lectures: [] });
+          saveState();
+        }
+        const select = document.getElementById('lectureModuleSelect');
+        select.innerHTML = course.modules
+          .map((m) => `<option value="${m.id}">${escapeHtml(m.title)}</option>`)
+          .join('');
+        select.value = moduleId || course.modules[0].id;
+
+        document.getElementById('editLectureId').value = lec ? lec.id : '';
+        document.getElementById('editOrigModuleId').value = lec && moduleId ? moduleId : '';
+        document.getElementById('lectureModalTitle').textContent = lec ? 'Edit Lecture & Links' : 'Add New Lecture';
+        document.getElementById('lectureTitleInput').value = lec ? lec.title : '';
+        document.getElementById('lectureDurationInput').value = lec ? (lec.duration || '') : '';
+        document.getElementById('lectureUrlInput').value = lec ? lec.videoUrl : '';
+        document.getElementById('lectureDescInput').value = lec ? (lec.description || '') : '';
+
+        const resWrap = document.getElementById('resRowsContainer');
+        resWrap.innerHTML = '';
+        if (lec && lec.resources && lec.resources.length) {
+          lec.resources.forEach((r) => addResourceRow(r.label, r.url));
+        } else {
+          addResourceRow('', '');
+        }
+        openModal('lectureModal');
+      }
+
+      // ---------- Events ----------
+      document.getElementById('brandHomeBtn').addEventListener('click', renderDashboard);
+      document.getElementById('backToCoursesBtn').addEventListener('click', renderDashboard);
+
+      document.getElementById('roleToggleBtn').addEventListener('click', () => {
+        state.ownerMode = !state.ownerMode;
+        saveState();
+        if (!document.getElementById('playerView').classList.contains('hidden')) renderPlayer();
+        else renderDashboard();
+        showToast(state.ownerMode ? 'Switched to Owner Mode' : 'Switched to Learner Mode');
+      });
+
+      document.getElementById('addCourseBtn').addEventListener('click', () => {
+        document.getElementById('courseForm').reset();
+        document.getElementById('courseBadgeInput').value = 'LIFETIME ACCESS';
+        openModal('courseModal');
+      });
+      document.getElementById('emptyAddCourseBtn').addEventListener('click', () => {
+        document.getElementById('courseForm').reset();
+        openModal('courseModal');
+      });
+
+      document.getElementById('courseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newCourse = {
+          id: uid('course'),
+          title: document.getElementById('courseTitleInput').value.trim(),
+          subtitle: document.getElementById('courseSubtitleInput').value.trim(),
+          category: (document.getElementById('courseCategoryInput').value.trim() || 'COURSE').toUpperCase(),
+          badge: document.getElementById('courseBadgeInput').value.trim() || 'LIFETIME ACCESS',
+          description: document.getElementById('courseDescInput').value.trim(),
+          modules: [{ id: uid('mod'), title: 'Module 1: Getting Started', collapsed: false, lectures: [] }]
+        };
+        state.courses.unshift(newCourse);
+        saveState();
+        closeModal('courseModal');
+        renderDashboard();
+        showToast('Course created!');
+      });
+
+      document.getElementById('addModuleBtn').addEventListener('click', () => {
+        document.getElementById('moduleForm').reset();
+        openModal('moduleModal');
+      });
+
+      document.getElementById('moduleForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const course = getActiveCourse();
+        if (!course) return;
+        course.modules.push({
+          id: uid('mod'),
+          title: document.getElementById('moduleTitleInput').value.trim(),
+          collapsed: false,
+          lectures: []
+        });
+        saveState();
+        closeModal('moduleModal');
+        renderPlayer();
+        showToast('Module added');
+      });
+
+      document.getElementById('addLectureBtn').addEventListener('click', () => openLectureModal());
+      document.getElementById('addResRowBtn').addEventListener('click', () => addResourceRow('', ''));
+
+      document.getElementById('lectureForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const course = getActiveCourse();
+        if (!course) return;
+        const targetModId = document.getElementById('lectureModuleSelect').value;
+        const targetMod = course.modules.find((m) => m.id === targetModId);
+        if (!targetMod) return;
+
+        const resources = [];
+        document.querySelectorAll('#resRowsContainer .res-row').forEach((row) => {
+          const label = row.querySelector('.res-label').value.trim();
+          const url = row.querySelector('.res-url').value.trim();
+          if (url) resources.push({ label: label || 'Resource Link', url });
+        });
+
+        const editId = document.getElementById('editLectureId').value;
+        const origModId = document.getElementById('editOrigModuleId').value;
+
+        if (editId) {
+          const origMod = course.modules.find((m) => m.id === origModId);
+          let lecObj = origMod ? origMod.lectures.find((l) => l.id === editId) : null;
+          if (lecObj) {
+            lecObj.title = document.getElementById('lectureTitleInput').value.trim();
+            lecObj.duration = document.getElementById('lectureDurationInput').value.trim();
+            lecObj.videoUrl = document.getElementById('lectureUrlInput').value.trim();
+            lecObj.description = document.getElementById('lectureDescInput').value.trim();
+            lecObj.resources = resources;
+            if (origMod.id !== targetMod.id) {
+              origMod.lectures = origMod.lectures.filter((l) => l.id !== editId);
+              targetMod.lectures.push(lecObj);
+            }
+            activeLectureId = lecObj.id;
+          }
+        } else {
+          const newLec = {
+            id: uid('lec'),
+            title: document.getElementById('lectureTitleInput').value.trim(),
+            duration: document.getElementById('lectureDurationInput').value.trim(),
+            videoUrl: document.getElementById('lectureUrlInput').value.trim(),
+            description: document.getElementById('lectureDescInput').value.trim(),
+            resources,
+            completed: false
+          };
+          targetMod.lectures.push(newLec);
+          activeLectureId = newLec.id;
+        }
+
+        saveState();
+        closeModal('lectureModal');
+        renderPlayer();
+        showToast(editId ? 'Lecture updated' : 'Lecture added');
+      });
+
+      document.getElementById('editDescBtn').addEventListener('click', () => {
+        const course = getActiveCourse();
+        if (!course || !activeLectureId) return;
+        const found = findLecture(course, activeLectureId);
+        if (found) openLectureModal(found.mod.id, found.lec);
+      });
+
+      document.getElementById('toggleDescBtn').addEventListener('click', () => {
+        descExpanded = !descExpanded;
+        renderPlayer();
+      });
+
+      document.getElementById('markCompleteBtn').addEventListener('click', () => {
+        const course = getActiveCourse();
+        if (!course || !activeLectureId) return;
+        const found = findLecture(course, activeLectureId);
+        if (!found) return;
+        found.lec.completed = !found.lec.completed;
+        saveState();
+        renderPlayer();
+      });
+
+      document.getElementById('prevLectureBtn').addEventListener('click', () => {
+        const course = getActiveCourse();
+        if (!course) return;
+        const flat = getFlatLectures(course);
+        const idx = flat.findIndex((i) => i.lec.id === activeLectureId);
+        if (idx > 0) {
+          activeLectureId = flat[idx - 1].lec.id;
+          descExpanded = false;
+          renderPlayer();
+        }
+      });
+
+      document.getElementById('nextLectureBtn').addEventListener('click', () => {
+        const course = getActiveCourse();
+        if (!course) return;
+        const flat = getFlatLectures(course);
+        const idx = flat.findIndex((i) => i.lec.id === activeLectureId);
+        if (idx >= 0 && idx < flat.length - 1) {
+          activeLectureId = flat[idx + 1].lec.id;
+          descExpanded = false;
+          renderPlayer();
+        }
+      });
+
+      // Export / Import JSON
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'shalini-courses-backup.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Backup exported!');
+      });
+
+      document.getElementById('importBtn').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed && Array.isArray(parsed.courses)) {
+              state = parsed;
+              saveState();
+              renderDashboard();
+              showToast('Backup restored!');
+            }
+          } catch (err) {
+            showToast('Invalid JSON file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Init
+      initTheme();
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
